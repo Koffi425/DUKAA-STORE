@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dukaa - Votre boutique en ligne, commandes sur WhatsApp</title>
+<meta name="description" content="Créez votre boutique en ligne en 2 minutes. Vos clients commandent depuis votre lien, la commande arrive sur votre WhatsApp. 14 jours gratuits, puis 10 $ par mois.">
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#0B6B4F;--s:#F2A93B;--ink:#14110F;--sable:#F6F1E9;--line:rgba(20,17,15,.14);--mut:#5f5851}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sable);color:var(--ink);font:400 17px/1.55 'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{letter-spacing:-.02em;margin:0;line-height:1.08}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header .w{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.logo img{width:36px;height:36px;border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:12px;background:var(--m);color:#fff;font-weight:600;text-decoration:none;border:1px solid var(--m)}
+.btn.l{background:none;color:var(--ink);border-color:var(--line);min-height:44px;padding:0 18px}
+.hero{display:grid;gap:40px;padding:36px 20px 64px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(36px,8vw,60px)}
+.hero p{font-size:19px;color:var(--mut);max-width:30em;margin:18px 0 26px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.tel{width:290px;max-width:100%;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:14px;position:relative}
+.tel .top{display:flex;gap:10px;align-items:center;padding:8px 6px 12px;border-bottom:1px solid var(--line)}
+.tel .top i{width:36px;height:36px;border-radius:9px;background:var(--s)}
+.tel b{font-weight:700}
+.tel small{display:block;color:var(--mut);font-size:12px;line-height:1.2}
+.it{display:flex;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
+.it i{width:44px;height:44px;border-radius:8px;background:var(--sable);border:1px solid var(--line);flex:none}
+.it span{flex:1}.it em{font-style:normal;font-weight:700;white-space:nowrap}
+.tel .go{margin-top:12px;background:var(--m);color:#fff;text-align:center;border-radius:10px;padding:12px;font-weight:600;font-size:14px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section h2{font-weight:800;font-size:clamp(28px,5vw,38px);margin-bottom:28px}
+.steps{display:grid;gap:20px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff}
+.steps li::before{content:counter(s);display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--sable);align-items:center;justify-content:center;font-weight:700;margin-bottom:12px}
+.steps h3{font-size:19px;margin-bottom:6px}.steps p{margin:0;color:var(--mut)}
+.px{display:grid;gap:24px}
+.big{font-weight:800;font-size:clamp(44px,10vw,72px);letter-spacing:-.03em;line-height:1}
+.safe{background:var(--ink);color:var(--sable);border-radius:16px;padding:28px}
+.safe h3{font-size:22px;margin-bottom:8px}.safe p{margin:0;opacity:.85}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:4px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
+:focus-visible{outline:2px solid var(--m);outline-offset:3px}
+@media(min-width:800px){.hero{grid-template-columns:1.2fr .8fr}.steps{grid-template-columns:repeat(3,1fr)}.px{grid-template-columns:1fr 1fr;align-items:center}}
+</style></head>
+<body>
+<header><div class="w"><a class="logo" href="/"><img src="/logo.png" alt="">dukaa</a><a class="btn l" href="/app.html">Se connecter</a></div></header>
+<main>
+<div class="w hero">
+  <div>
+    <h1>Votre boutique en ligne. Les commandes arrivent sur WhatsApp.</h1>
+    <p>Ajoutez vos produits avec photo et prix, partagez votre lien. Vos clients commandent, vous recevez la commande avec son numéro et le total juste.</p>
+    <a class="btn" href="/app.html">Créer ma boutique</a>
+    <div class="note">14 jours gratuits, sans carte bancaire.</div>
+  </div>
+  <div class="tel" aria-label="Exemple de vitrine">
+    <div class="top"><i></i><div><b>Pâtisserie Amani</b><small>Goma</small></div></div>
+    <div class="it"><i></i><span>Gâteau au chocolat</span><em>12 000 FC</em></div>
+    <div class="it"><i></i><span>Beignets (6)</span><em>3 000 FC</em></div>
+    <div class="it"><i></i><span>Jus de fruit frais</span><em>2 500 FC</em></div>
+    <div class="go">Commander sur WhatsApp</div>
+  </div>
+</div>
+
+<section><div class="w"><h2>Comment ça marche</h2>
+<ol class="steps">
+<li><h3>Créez votre boutique</h3><p>Un nom, votre numéro WhatsApp, votre devise. Deux minutes suffisent.</p></li>
+<li><h3>Ajoutez vos produits</h3><p>Une photo, un nom, un prix. Choisissez les couleurs de votre boutique.</p></li>
+<li><h3>Partagez votre lien</h3><p>Vos clients commandent depuis le lien. La commande arrive sur votre WhatsApp et dans votre tableau de bord.</p></li>
+</ol></div></section>
+
+<section><div class="w px">
+  <div><h2 style="margin-bottom:12px">Un prix simple</h2><div class="big">10 $ <span style="font-size:.35em;font-weight:600;letter-spacing:0">par mois</span></div><p style="color:var(--mut)">Les 14 premiers jours sont gratuits, sans carte bancaire. Vous payez ensuite par WhatsApp.</p><a class="btn" href="/app.html">Créer ma boutique</a></div>
+  <div class="safe"><h3>On ne touche jamais votre argent</h3><p>Vos clients vous paient directement, comme aujourd'hui : en espèces, par mobile money ou comme vous voulez. Dukaa ne prend aucune commission sur vos ventes.</p></div>
+</div></section>
+
+<section><div class="w" style="max-width:720px"><h2>Questions fréquentes</h2>
+<details><summary>Mes clients doivent-ils créer un compte ?</summary><p>Non. Ils ouvrent votre lien, choisissent leurs produits et donnent leur nom et leur téléphone.</p></details>
+<details><summary>Comment mes clients me paient-ils ?</summary><p>Directement, hors de Dukaa. Vous convenez du paiement avec eux sur WhatsApp, à la livraison ou comme vous le faites déjà.</p></details>
+<details><summary>Que se passe-t-il après les 14 jours ?</summary><p>Vous payez 10 $ par mois pour garder votre boutique ouverte aux commandes. Vos produits et vos commandes restent enregistrés.</p></details>
+<details><summary>Quelles devises puis-je utiliser ?</summary><p>Franc congolais, dollar, franc CFA, shilling kényan, franc rwandais, shilling ougandais, shilling tanzanien, franc burundais, naira et cedi.</p></details>
+<details><summary>Faut-il un site web ou un nom de domaine ?</summary><p>Non. Vous recevez un lien à partager sur WhatsApp, sur Facebook ou sur une affiche avec un QR code.</p></details>
+</div></section>
+</main>
+<footer><div class="w">dukaa, la boutique en ligne qui envoie les commandes sur WhatsApp.</div></footer>
+</body></html>

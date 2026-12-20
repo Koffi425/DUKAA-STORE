@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique Dukaa</title>
+<link rel="icon" href="/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Schibsted+Grotesk:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#0B6B4F;--bg:#F6F1E9;--card:#fff;--ink:#14110F;--mut:#6b645c;--line:rgba(20,17,15,.14)}
+body.sombre{--bg:#14110F;--card:#1f1b18;--ink:#F6F1E9;--mut:#b5ada3;--line:rgba(246,241,233,.18)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:96px}
+h1,h2{letter-spacing:-.02em;margin:0}
+main{max-width:640px;margin:0 auto;padding:0 16px}
+header{padding:28px 0 16px;display:flex;gap:14px;align-items:center}
+header img{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--line)}
+h1{font-weight:800;font-size:26px;line-height:1.1}
+.mut{color:var(--mut);font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:8px 0 16px}
+.cats button{white-space:nowrap;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:600 15px inherit;font-family:inherit}
+.cats button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.p{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.p img,.p .ph{width:88px;height:88px;border-radius:10px;object-fit:cover;background:var(--line);flex:none}
+.p h2{font-size:17px;font-weight:700}
+.p .pr{font-weight:700;margin-top:4px}
+.p>div{flex:1;min-width:0}
+.q{display:flex;align-items:center;gap:6px;margin-top:8px}
+.q button,.btn{min-height:44px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px inherit;font-family:inherit;cursor:pointer}
+.btn{background:var(--c);border-color:var(--c);color:#fff;font-size:16px;padding:0 20px;width:100%}
+.btn.sec{background:none;color:var(--ink);border-color:var(--line)}
+.q b{min-width:28px;text-align:center}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+#bar .btn{max-width:608px;display:block;margin:0 auto}
+#fm{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:20px 16px 40px;display:none}
+#fm>div{max-width:640px;margin:0 auto}
+label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input,textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:400 16px inherit;font-family:inherit;background:var(--card);color:var(--ink)}
+.l{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.tot{font-weight:800;font-size:20px;border:0}
+.err{color:#B42318;font-weight:600;margin-top:12px}
+footer{text-align:center;padding:32px 0;color:var(--mut);font-size:13px}
+footer img{width:18px;height:18px;vertical-align:-4px;border-radius:4px;margin-right:6px}
+:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+</style></head>
+<body>
+<main id="m"><p class="mut" style="padding-top:40px">Chargement de la boutique...</p></main>
+<div id="bar" hidden><button class="btn" id="open"></button></div>
+<div id="fm"><div>
+  <h2 style="font-weight:800;font-size:22px">Votre commande</h2>
+  <div id="rec" style="margin-top:12px"></div>
+  <label for="n">Votre nom</label><input id="n" maxlength="80" autocomplete="name">
+  <label for="t">Votre téléphone</label><input id="t" type="tel" maxlength="25" autocomplete="tel" placeholder="+243...">
+  <label for="a">Adresse de livraison (facultatif)</label><input id="a" maxlength="300">
+  <label for="o">Note pour le commerçant (facultatif)</label><textarea id="o" rows="2" maxlength="500"></textarea>
+  <div class="err" id="er" role="alert"></div>
+  <div style="display:grid;gap:10px;margin-top:20px"><button class="btn" id="go">Commander sur WhatsApp</button><button class="btn sec" id="back">Modifier mon panier</button></div>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=supabase.createClient('https://qiwoswcqcacmchetovdz.supabase.co','sb_publishable_UUYmN68Df13Dlcg6j7tdjQ_FR_7QJeZ');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>/^https:\/\//.test(u||'')?esc(u):'';
+const SYM={USD:'$',CDF:'FC',XAF:'FCFA',XOF:'FCFA',KES:'KSh',RWF:'FRw',UGX:'USh',TZS:'TSh',BIF:'FBu',NGN:'₦',GHS:'GH₵'};
+let B,P=[],cart={},cat='Tout';
+const money=n=>Number(n).toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0')+'\u00a0'+(SYM[B.devise]||B.devise);
+const lines=()=>P.filter(p=>cart[p.id]).map(p=>({p,q:cart[p.id]}));
+const total=()=>lines().reduce((s,l)=>s+l.p.prix*l.q,0);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const ERR={boutique_inactive:"Cette boutique ne prend pas de commande pour le moment.",trop_de_commandes:"Trop de commandes en peu de temps. Réessayez dans quelques minutes.",nom_invalide:"Écrivez votre nom.",telephone_invalide:"Votre numéro de téléphone n'est pas valide.",article_invalide:"Un produit n'est plus disponible. Rechargez la page.",panier_vide:"Votre panier est vide.",panier_trop_grand:"Panier trop grand (50 produits au maximum).",texte_trop_long:"Un des textes est trop long."};
+
+async function init(){
+  const slug=location.pathname.split('/').filter(Boolean).pop()||'';
+  const {data}=await sb.from('boutiques').select('id,slug,nom,whatsapp,devise,description,ville,logo_url,theme_couleur,theme_mode').eq('slug',slug.toLowerCase()).maybeSingle();
+  if(!data){$('#m').innerHTML='<h1 style="padding-top:48px">Boutique introuvable</h1><p class="mut">Vérifiez le lien que le commerçant vous a envoyé.</p>';return}
+  B=data;document.title=B.nom;
+  document.documentElement.style.setProperty('--c',/^#[0-9a-fA-F]{6}$/.test(B.theme_couleur)?B.theme_couleur:'#0B6B4F');
+  if(B.theme_mode==='sombre')document.body.classList.add('sombre');
+  const r=await sb.from('produits').select('id,nom,description,prix,photo_url,categorie').eq('boutique_id',B.id).eq('actif',true).order('ordre').order('created_at');
+  P=r.data||[];draw();
+}
+function draw(){
+  const cats=['Tout',...new Set(P.map(p=>p.categorie).filter(Boolean))];
+  const list=P.filter(p=>cat==='Tout'||p.categorie===cat);
+  $('#m').innerHTML=`<header>${safe(B.logo_url)?`<img src="${safe(B.logo_url)}" alt="">`:''}<div><h1>${esc(B.nom)}</h1><div class="mut">${esc(B.ville||'')}</div></div></header>
+  ${B.description?`<p class="mut" style="margin:0 0 8px">${esc(B.description)}</p>`:''}
+  ${cats.length>2?`<div class="cats">${cats.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
+  ${list.length?list.map(p=>`<div class="p">${safe(p.photo_url)?`<img src="${safe(p.photo_url)}" alt="" loading="lazy">`:'<div class="ph"></div>'}<div><h2>${esc(p.nom)}</h2><div class="mut">${esc(p.description||'')}</div><div class="pr">${money(p.prix)}</div><div class="q"><button data-d="-1" data-i="${p.id}" aria-label="Retirer">-</button><b>${cart[p.id]||0}</b><button data-d="1" data-i="${p.id}" aria-label="Ajouter">+</button></div></div></div>`).join(''):'<p class="mut">Cette boutique n\'a pas encore de produits.</p>'}
+  <footer><img src="/logo.png" alt="">Propulsé par dukaa</footer>`;
+  const n=count();$('#bar').hidden=!n;$('#open').textContent=`Voir mon panier (${n}) - ${money(total())}`;
+}
+$('#m').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){cat=b.dataset.c;draw();return}
+  if(b.dataset.i){const i=b.dataset.i,v=Math.max(0,Math.min(99,(cart[i]||0)+Number(b.dataset.d)));v?cart[i]=v:delete cart[i];draw()}
+});
+$('#open').onclick=()=>{
+  $('#rec').innerHTML=lines().map(l=>`<div class="l"><span>${l.q} x ${esc(l.p.nom)}</span><span>${money(l.p.prix*l.q)}</span></div>`).join('')+`<div class="l tot"><span>Total</span><span>${money(total())}</span></div>`;
+  $('#er').textContent='';$('#fm').style.display='block';scrollTo(0,0);
+};
+$('#back').onclick=()=>{$('#fm').style.display='none'};
+function msg(num){
+  const L=lines().map(l=>`- ${l.q} x ${l.p.nom} : ${money(l.p.prix*l.q)}`).join('\n');
+  return `Nouvelle commande${num?' '+num:''}\n${L}\nTotal : ${money(total())}\n\nNom : ${$('#n').value.trim()}\nTéléphone : ${$('#t').value.trim()}`+($('#a').value.trim()?`\nAdresse : ${$('#a').value.trim()}`:'')+($('#o').value.trim()?`\nNote : ${$('#o').value.trim()}`:'');
+}
+$('#go').onclick=async()=>{
+  const btn=$('#go'),er=$('#er');er.textContent='';
+  if(!$('#n').value.trim()||!$('#t').value.trim()){er.textContent='Écrivez votre nom et votre téléphone.';return}
+  btn.disabled=true;btn.textContent='Envoi...';
+  const wa=B.whatsapp.replace(/\D/g,'');let num='';
+  try{
+    const call=sb.rpc('passer_commande',{p_slug:B.slug,p_articles:lines().map(l=>({id:l.p.id,qte:l.q})),p_nom:$('#n').value,p_tel:$('#t').value,p_adresse:$('#a').value,p_note:$('#o').value});
+    const res=await Promise.race([call,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),5000))]);
+    if(res.error){const k=Object.keys(ERR).find(k=>(res.error.message||'').includes(k));if(k){er.textContent=ERR[k];btn.disabled=false;btn.textContent='Commander sur WhatsApp';return}}
+    else num='#'+res.data.numero;
+  }catch(x){}
+  location.href=`https://wa.me/${wa}?text=${encodeURIComponent(msg(num))}`;
+  btn.disabled=false;btn.textContent='Commander sur WhatsApp';
+};
+init();
+</script></body></html>
